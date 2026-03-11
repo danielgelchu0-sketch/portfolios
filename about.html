@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Tables Practice</title>
+  </head>
+  <body>
+
+    <h1>Tables Practice</h1>
+
+    <!-- Basic table -->
+    <h2>Student Scores</h2>
+    <table border="1" cellpadding="8" cellspacing="0" width="50%">
+      <thead>
+        <tr bgcolor="darkblue">
+          <th><font color="white">Name</font></th>
+          <th><font color="white">Subject</font></th>
+          <th><font color="white">Score</font></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Abebe</td>
+          <td>Math</td>
+          <td>95</td>
+        </tr>
+        <tr>
+          <td>Sara</td>
+          <td>Science</td>
+          <td>88</td>
+        </tr>
+        <tr>
+          <td>Dawit</td>
+          <td>English</td>
+          <td>76</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2" align="right"><b>Average:</b></td>
+          <td>86.3</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <hr>
+
+    <!-- Colspan and rowspan table -->
+    <h2>Colspan and Rowspan</h2>
+    <table border="1" cellpadding="8">
+      <tr>
+        <td rowspan="2">I span 2 rows</td>
+        <td>Row 1, Col 2</td>
+        <td>Row 1, Col 3</td>
+      </tr>
+      <tr>
+        <!-- no first td here - rowspan above covers it -->
+        <td>Row 2, Col 2</td>
+        <td>Row 2, Col 3</td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">I span all 3 columns</td>
+      </tr>
+    </table>
+
+  </body>
+</html>

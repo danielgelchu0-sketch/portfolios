@@ -1,0 +1,648 @@
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+/* Browsers add their own default margins/padding. We remove
+   them so we start with a clean, predictable slate. */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ─── FONT & SMOOTH SCROLLING ───────────────────────────────── */
+html {
+  scroll-behavior: smooth; /* clicking nav links scrolls smoothly */
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+/* ─── CSS VARIABLES (Design Tokens) ────────────────────────────
+   Variables let you define colors once and reuse them everywhere.
+   Changing one variable updates the whole site instantly.
+   This is also how we'll power dark mode. */
+
+:root {
+  /* Light mode colors (default) */
+  --bg-primary:    #ffffff;
+  --bg-secondary:  #f4f4f5;
+  --text-primary:  #18181b;
+  --text-secondary:#52525b;
+  --accent:        #6366f1;   /* indigo — your highlight color */
+  --accent-hover:  #4f46e5;
+  --border:        #e4e4e7;
+  --nav-bg:        rgba(255, 255, 255, 0.85);
+  --card-bg:       #ffffff;
+  --shadow:        0 2px 16px rgba(0,0,0,0.08);
+}
+
+/* Dark mode: when <body> has class "dark", these values override */
+body.dark {
+  --bg-primary:    #09090b;
+  --bg-secondary:  #18181b;
+  --text-primary:  #fafafa;
+  --text-secondary:#a1a1aa;
+  --accent:        #818cf8;
+  --accent-hover:  #6366f1;
+  --border:        #27272a;
+  --nav-bg:        rgba(9, 9, 11, 0.85);
+  --card-bg:       #18181b;
+  --shadow:        0 2px 16px rgba(0,0,0,0.4);
+}
+
+/* Apply background and text color to the whole page */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── NAVBAR ────────────────────────────────────────────────── */
+#navbar {
+  position: fixed;        /* stays at top when you scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;   /* logo left, links right */
+  align-items: center;
+  padding: 0 2rem;
+  height: 64px;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(10px);      /* frosted glass effect */
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;                    /* sits above everything else */
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ─── NAV LOGO ──────────────────────────────────────────────── */
+.nav-logo a {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+/* ─── NAV LINKS ─────────────────────────────────────────────── */
+.nav-links {
+  display: flex;
+  list-style: none;       /* removes bullet points from <ul> */
+  gap: 2rem;              /* space between each link */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* ─── THEME TOGGLE BUTTON ───────────────────────────────────── */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+/* ─── REUSABLE BUTTON STYLES ────────────────────────────────────
+   We define buttons once here and reuse them across sections.   */
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);       /* slight lift on hover */
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 2px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ─── HERO SECTION ──────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;                 /* full screen height */
+  padding-top: 64px;                 /* clear the fixed navbar */
+  display: grid;
+  place-items: center;               /* center content both ways */
+  background-color: var(--bg-primary);
+  text-align: center;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.hero-content {
+  max-width: 680px;                  /* keeps text readable on wide screens */
+}
+
+.hero-greeting {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.hero-name {
+  font-size: clamp(2.5rem, 6vw, 4rem);  /* scales with screen size */
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -1px;
+}
+
+.hero-title {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+.hero-tagline {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;                   /* buttons stack on small screens */
+}
+/* ─── REUSABLE LAYOUT UTILITIES ─────────────────────────────────
+   These classes are used across ALL sections for consistency.   */
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;               /* centers the container */
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 6rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* ─── ABOUT SECTION ─────────────────────────────────────────── */
+#about {
+  background-color: var(--bg-secondary);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;   /* avatar gets 1 part, bio gets 2 */
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ─── AVATAR ────────────────────────────────────────────────── */
+.about-avatar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;              /* makes it a circle */
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow);
+}
+
+.avatar-initials {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+.about-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;            /* pill shape */
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22c55e;       /* green = available */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ─── BIO ───────────────────────────────────────────────────── */
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-bio p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.about-bio strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.about-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 1.25rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.fact {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.fact-label {
+  color: var(--text-secondary);
+  min-width: 110px;
+}
+
+.fact-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ─── RESPONSIVE: ABOUT ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;    /* stack into one column */
+    gap: 2rem;
+  }
+}
+
+/* ─── SKILLS SECTION ────────────────────────────────────────── */
+#skills {
+  background-color: var(--bg-primary);
+}
+
+/* auto-fill: browser calculates how many columns fit
+   minmax(240px, 1fr): each column is at least 240px, 
+   max 1fr (fills remaining space equally)               */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, 
+              border-color 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.skill-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.skill-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.25rem;
+}
+
+.skill-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex: 1;          /* pushes the tag to the bottom of the card */
+}
+
+.skill-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
+/* ─── PROJECTS SECTION ──────────────────────────────────────── */
+#projects {
+  background-color: var(--bg-secondary);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;       /* stack children vertically */
+  gap: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+/* ─── PROJECT CARD HEADER (icon + links row) ────────────────── */
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.project-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.project-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: color 0.2s ease, border-color 0.2s ease,
+              background-color 0.2s ease;
+}
+
+.project-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.project-link-demo {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.project-link-demo:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+/* ─── PROJECT CARD BODY ─────────────────────────────────────── */
+.project-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.project-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  flex: 1;        /* pushes tech tags to the bottom */
+}
+
+/* ─── TECH TAGS ─────────────────────────────────────────────── */
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.tech-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+/* ─── CONTACT SECTION ───────────────────────────────────────── */
+#contact {
+  background-color: var(--bg-primary);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ─── LEFT: MESSAGE ─────────────────────────────────────────── */
+.contact-message {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-message h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.contact-message p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.contact-availability {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+/* ─── RIGHT: CONTACT CARDS ──────────────────────────────────── */
+.contact-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.contact-card:hover {
+  transform: translateX(4px);     /* slides right instead of lifting */
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.contact-card-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;                 /* never compress the icon */
+}
+
+.contact-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;                        /* takes up remaining space */
+}
+
+.contact-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contact-card-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.contact-card-arrow {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.contact-card:hover .contact-card-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);  /* arrow nudges diagonally on hover */
+}
+
+.contact-btn {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* ─── RESPONSIVE: CONTACT ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
